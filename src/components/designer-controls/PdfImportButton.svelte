@@ -24,8 +24,9 @@
 
       // Dynamic pdfjs import to avoid loading it unnecessarily, as it's quite large and only used for PDF import
       const pdfjsLib = await import("pdfjs-dist/legacy/build/pdf.mjs");
+      const { default: workerSrc } = await import("pdfjs-dist/legacy/build/pdf.worker.mjs?url");
 
-      pdfjsLib.GlobalWorkerOptions.workerSrc = new URL("pdfjs-dist/legacy/build/pdf.worker.mjs", import.meta.url).href;
+      pdfjsLib.GlobalWorkerOptions.workerSrc = workerSrc;
 
       const loadingTask = pdfjsLib.getDocument(url);
       const pdf = await loadingTask.promise;

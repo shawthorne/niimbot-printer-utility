@@ -1,6 +1,7 @@
 /**
 !/src
 !/public
+!/docker
 !/.env
 !/index.html
 !/svelte.config.js

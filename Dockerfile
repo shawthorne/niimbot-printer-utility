@@ -15,6 +15,7 @@ RUN npm run sv-check && npm run build
 
 FROM ${NGINX_IMAGE} AS server
 
+COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=builder /app/dist/ /usr/share/nginx/html/
 
 EXPOSE 80
