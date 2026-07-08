@@ -230,6 +230,47 @@ export class FileUtils {
           resolve(target.files);
         }
       };
+      input.addEventListener("cancel", () => resolve(new DataTransfer().files));
+      input.click();
+    });
+  }
+
+  static readonly IMAGE_ACCEPT =
+    "image/png,image/jpeg,image/bmp,image/gif,image/svg+xml,.png,.jpg,.jpeg,.bmp,.gif,.svg";
+
+  static isImageFile(file: File): boolean {
+    if (file.type.startsWith("image/")) {
+      return true;
+    }
+    const ext = file.name.split(".").pop()?.toLowerCase();
+    return ext === "png" || ext === "jpg" || ext === "jpeg" || ext === "bmp" || ext === "gif" || ext === "svg";
+  }
+
+  /** Pick multiple image files, optionally from a folder. */
+  static async pickImageFilesAsync(folder: boolean): Promise<File[]> {
+    return new Promise((resolve) => {
+      const input: HTMLInputElement = document.createElement("input");
+
+      input.type = "file";
+      input.multiple = true;
+      input.accept = FileUtils.IMAGE_ACCEPT;
+
+      if (folder) {
+        input.webkitdirectory = true;
+      }
+
+      input.onchange = (e: Event) => {
+        const target = e.target as HTMLInputElement;
+        if (target.files === null || target.files.length === 0) {
+          resolve([]);
+          return;
+        }
+
+        const files = [...target.files].filter((file) => FileUtils.isImageFile(file));
+        files.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" }));
+        resolve(files);
+      };
+      input.addEventListener("cancel", () => resolve([]));
       input.click();
     });
   }

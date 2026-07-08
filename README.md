@@ -26,6 +26,7 @@ Support project:
 * Privacy first! This application works completely offline (at browser side) and does not send any data (except for downloading application files and importing ZPL labels). Label data is stored in your browser.
 * Support for both Bluetooth and USB connections.
 * Rich label editor. Label saving, import/export.
+* Batch print images from a folder or multi-selection (each image fitted to the current label size).
 * Print preview. You can see how your label will look like after post-processing. Several post-processing algorithms are available.
 * [Standalone apps](https://github.com/MultiMote/niimblue/releases):
     - Android (Capacitor based)
@@ -136,6 +137,18 @@ Skip steps you have done.
     ```bash
     npm run dev
     ```
+
+### Batch printing images
+
+Connect your printer, set the label size, then use **Batch images** in the editor toolbar.
+
+1. Click **Batch images** (printer must be connected)
+2. Choose **Select folder** or **Select images**
+3. Click **Print all**
+
+Each image is fitted to the current label dimensions and printed using your saved print preview settings (threshold/dither, density, copies, etc.). If multi-page jobs are unreliable, add a delay in the debug menu (`pageDelay`).
+
+Supported formats: PNG, JPEG, BMP, GIF, SVG.
 
 ### Checking code
 

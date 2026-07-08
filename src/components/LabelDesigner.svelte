@@ -27,6 +27,7 @@
   import LabelPropsEditor from "$/components/designer-controls/LabelPropsEditor.svelte";
   import MdIcon from "$/components/basic/MdIcon.svelte";
   import ObjectPicker from "$/components/designer-controls/ObjectPicker.svelte";
+  import BatchImagePrint from "$/components/BatchImagePrint.svelte";
   import PrintPreview from "$/components/PrintPreview.svelte";
   import ArUcoParamsPanel from "$/components/designer-controls/ArUcoParamsControls.svelte";
   import QrCodeParamsPanel from "$/components/designer-controls/QRCodeParamsControls.svelte";
@@ -48,6 +49,7 @@
   let selectedCount = $state<number>(0);
   let editRevision = $state<number>(0);
   let printNow = $state<boolean>(false);
+  let batchPrintOpened = $state<boolean>(false);
   let csvEnabled = $state<boolean>(false);
   let windowWidth = $state<number>(0);
   let undoState = $state<UndoState>({ undoDisabled: false, redoDisabled: false });
@@ -541,6 +543,14 @@
           class="btn btn-sm btn-primary ms-1"
           onclick={openPreviewAndPrint}
           disabled={$connectionState !== "connected"}><MdIcon icon="print" /> {$tr("editor.print")}</button>
+        <button
+          title={$tr("editor.batch_print.title")}
+          class="btn btn-sm btn-primary"
+          onclick={() => (batchPrintOpened = true)}
+          disabled={$connectionState !== "connected"}>
+          <MdIcon icon="photo_library" />
+          {$tr("editor.batch_print.button")}
+        </button>
       </div>
     </div>
   </div>
@@ -599,6 +609,10 @@
       {printNow}
       {csvEnabled}
       csvData={$csvData.data} />
+  {/if}
+
+  {#if batchPrintOpened}
+    <BatchImagePrint bind:show={batchPrintOpened} {labelProps} />
   {/if}
 </div>
 
