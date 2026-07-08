@@ -1,0 +1,11 @@
+services:
+  niimblue:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NODE_IMAGE: node:24-alpine
+        NGINX_IMAGE: nginx:stable-alpine
+    ports:
+      - "8080:80"
+    restart: unless-stopped

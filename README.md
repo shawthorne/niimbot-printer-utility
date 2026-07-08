@@ -109,7 +109,7 @@ Skip steps you have done.
 
 1. Install [git](https://git-scm.com)
 
-2. Install [nodejs](https://nodejs.org)
+2. Install [nodejs](https://nodejs.org) (Node 24 LTS recommended)
 
 3. Clone repository
 
@@ -137,6 +137,14 @@ Skip steps you have done.
     npm run dev
     ```
 
+### Checking code
+
+```bash
+npm run lint
+npm run sv-check
+npm audit
+```
+
 ### Deployment
 
 Here are some options. HTTPS is required for non-localhost deployments.
@@ -145,9 +153,44 @@ Here are some options. HTTPS is required for non-localhost deployments.
 
 To get static files run `npm run build` (result builds to `dist`) or download `niimblue-dist.zip` from [Releases](https://github.com/MultiMote/niimblue/releases).
 
-#### Using Docker Image
+#### Using Docker
 
-Follow the instructions in the [wiki](https://github.com/MultiMote/niimblue/wiki/Running-own-instance-with-Docker).
+Docker builds the app with `node:24-alpine` and serves it with `nginx:stable-alpine`. Image tags are configured in `docker-compose.yml` and passed to the `Dockerfile` as build args.
+
+HTTPS is required for non-localhost deployments if you need Web Bluetooth or Web Serial.
+
+##### Docker Compose (recommended)
+
+From the project root:
+
+```bash
+docker compose up --build
+```
+
+The app will be available at [http://localhost:8080](http://localhost:8080).
+
+Run in the background:
+
+```bash
+docker compose up --build -d
+```
+
+Stop the container:
+
+```bash
+docker compose down
+```
+
+##### Docker (without Compose)
+
+```bash
+docker build -t niimblue .
+docker run --rm -p 8080:80 niimblue
+```
+
+##### Pre-built image
+
+Follow the instructions in the [wiki](https://github.com/MultiMote/niimblue/wiki/Running-own-instance-with-Docker) to use the published image (`ghcr.io/multimote/niimblue`).
 
 ### IDE setup
 

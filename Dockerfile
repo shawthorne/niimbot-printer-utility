@@ -1,4 +1,7 @@
-FROM node:25-alpine AS builder
+ARG NODE_IMAGE=node:24-alpine
+ARG NGINX_IMAGE=nginx:stable-alpine
+
+FROM ${NODE_IMAGE} AS builder
 
 WORKDIR /app
 
@@ -10,7 +13,7 @@ COPY . .
 
 RUN npm run sv-check && npm run build
 
-FROM nginx:1.27-alpine AS server
+FROM ${NGINX_IMAGE} AS server
 
 COPY --from=builder /app/dist/ /usr/share/nginx/html/
 
