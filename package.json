@@ -57,6 +57,10 @@
 	"overrides": {
 		"fabric": {
 			"canvas": "npm:uninstall"
-		}
+		},
+		"esbuild": "^0.28.1"
+	},
+	"allowScripts": {
+		"esbuild@0.28.1": true
 	}
 }
