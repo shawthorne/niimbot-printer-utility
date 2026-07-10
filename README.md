@@ -150,6 +150,49 @@ Each image is fitted to the current label dimensions and printed using your save
 
 Supported formats: PNG, JPEG, BMP, GIF, SVG.
 
+### Label presets
+
+Label presets store the physical size and print direction of your label stock (not the artwork). Full designs are saved separately via the SD-card **Save/load** menu.
+
+#### Create or apply a preset
+
+1. Open **Label properties** (gear icon in the toolbar)
+2. Set **width**, **height**, **unit** (mm), **DPI**, and **print direction**
+3. Click **Apply**, then **Save as template** to keep it in the browser
+4. Or click a built-in / saved preset card to apply it
+
+Presets can be imported/exported as JSON from the same menu.
+
+#### Example: 38×70mm Pro / B21 Pro (vertical)
+
+Built-in presets include **38x70mm 300dpi** and **38x50mm 300dpi** (print direction **top**). Use these for tall Pro-series die-cut stock (e.g. NIIMBOT 1.5″×2.8″ / 38×70mm).
+
+| Setting | Value |
+|---------|--------|
+| Size | 38 × 70 mm (or 38 × 50 mm if that matches your roll) |
+| DPI | 300dpi |
+| Print direction | **top** (red print-start bar on the top edge) |
+| Shape | rect |
+| Label type (print preview) | WithGaps |
+| Copies | **1** |
+
+Design the canvas as a tall 38×70 mm label and place images upright. The print direction tells the encoder how to rotate the bitmap for the printhead—you do not need a landscape canvas for vertical feed.
+
+> [!NOTE]
+> Some product listings mix 38×70mm and 38×50mm. Measure the sticker if the feed length looks wrong.
+
+#### Printer advances two labels
+
+If each print job feeds two stickers instead of one, check in order:
+
+1. **Copies** in print preview is `2` (and may be **locked**—unlock and set to `1`)
+2. Label **height** is roughly twice the physical sticker (wrong size / DPI)
+3. **Print direction** is wrong (`left` vs `top`); the label properties panel warns when this disagrees with the printer
+4. **CSV** mode is on with more than one data row
+5. **Batch images** selected more than one file
+
+If feed still overshoots, try a different **print task** version in the print preview dialog and lock the one that works.
+
 ### Checking code
 
 ```bash
