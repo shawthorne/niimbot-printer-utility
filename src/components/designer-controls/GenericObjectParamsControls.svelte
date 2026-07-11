@@ -24,6 +24,13 @@
     valueUpdated();
   };
 
+  const rotateBy = (degrees: number) => {
+    selectedObject.rotate(((selectedObject.angle ?? 0) + degrees + 360) % 360);
+    selectedObject.setCoords();
+    selectedObject.canvas?.requestRenderAll();
+    valueUpdated();
+  };
+
   const bringTo = (to: "top" | "bottom") => {
     if (to === "top") {
       selectedObject.canvas?.bringObjectToFront(selectedObject);
@@ -74,6 +81,12 @@
 </button>
 <button class="btn btn-sm btn-secondary" onclick={putToCenterH} title={$tr("params.generic.center.horizontal")}>
   <MdIcon icon="horizontal_distribute" />
+</button>
+<button class="btn btn-sm btn-secondary" onclick={() => rotateBy(-90)} title={$tr("params.generic.rotate.ccw")}>
+  <MdIcon icon="rotate_90_degrees_ccw" />
+</button>
+<button class="btn btn-sm btn-secondary" onclick={() => rotateBy(90)} title={$tr("params.generic.rotate.cw")}>
+  <MdIcon icon="rotate_90_degrees_cw" />
 </button>
 
 <ObjectPositionControls {selectedObject} />

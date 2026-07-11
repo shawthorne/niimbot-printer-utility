@@ -73,6 +73,8 @@
     "params.generic.arrange.bottom": "Send to back",
     "params.generic.center.horizontal": "Center horizontally",
     "params.generic.center.vertical": "Center vertically",
+    "params.generic.rotate.ccw": "Rotate 90° counter-clockwise",
+    "params.generic.rotate.cw": "Rotate 90° clockwise",
     "params.generic.fit": "Fit to page",
     "params.generic.fit.mode.stretch": "Stretch",
     "params.generic.fit.mode.ratio_min": "Fit",
